@@ -6,6 +6,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-black?style=for-the-badge&logo=python&logoColor=FFE156)
 ![Eel](https://img.shields.io/badge/UI-Eel%20%2B%20Neo--Brutalism-FF5C9D?style=for-the-badge)
 ![SQLite](https://img.shields.io/badge/Database-SQLite3-7CFF6B?style=for-the-badge&logo=sqlite&logoColor=black)
+![License](https://img.shields.io/badge/License-MIT-82CFFF?style=for-the-badge)
 
 **BERTAHAN.ID** adalah aplikasi desktop pencatat keuangan khusus anak kos yang tidak akan memanjakanmu dengan kalimat motivasi palsu. Setiap kali kamu mencatat pengeluaran konsumtif—seperti ngopi estetik, top-up gacha, beli skincare, atau checkout keranjang oren tengah malam—si **BRUTAL** akan langsung mengejek kebiasaanmu sesuai **persona** yang kamu pilih sendiri.
 
@@ -61,7 +62,7 @@
 
 1. **Clone repository ini:**
    ```bash
-   git clone https://github.com/USERNAME/BERTAHAN.ID.git
+   git clone https://github.com/peter-art2/BERTAHAN.ID.git
    cd BERTAHAN.ID
    ```
 
@@ -113,3 +114,9 @@ Projek_EApp/
 ## ⚠️ Disclaimer
 
 Aplikasi ini dibuat untuk membantu anak kos sadar diri soal kondisi finansialnya dengan pendekatan humor sarkas. Jika kamu tersinggung oleh sindiran **si BRUTAL**, kemungkinan besar sindiran itu memang akurat. 😉
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dilisensikan di bawah **MIT License** — lihat file [LICENSE](LICENSE) untuk detailnya. Bebas dipakai, dimodifikasi, dan dibagikan ke sesama anak kos yang butuh tamparan realita.
