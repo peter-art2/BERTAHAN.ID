@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BERTAHAN.ID — Pencatat Keuangan Anak Kos</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="text/javascript" src="/eel.js"></script>
+</head>
+<body>
+
+    
+    
+    <div id="auth-screen" class="screen active">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h1 class="logo">BERTAHAN<span class="logo-dot">.ID</span></h1>
+                <p class="tagline">Pencatat keuangan anak kos yang jujur.<br><em>Terlalu jujur, malah.</em></p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="tab-btn active">MASUK</button>
+                <button class="tab-btn">DAFTAR</button>
+            </div>
+
+            <div id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <label for="login-user">Username</label>
+                    <input type="text" id="login-user" placeholder="nama_kere_mu">
+                </div>
+                <div class="input-group">
+                    <label for="login-pin">PIN</label>
+                    <input type="password" id="login-pin" placeholder="****" maxlength="6">
+                </div>
+                <button id="btn-login" class="btn btn-pink btn-full">MASUK & MENDERITA</button>
+            </div>
+
+            <div id="register-form" class="auth-form">
+                <div class="input-group">
+                    <label for="reg-user">Username</label>
+                    <input type="text" id="reg-user" placeholder="calon_bangkrut">
+                </div>
+                <div class="input-group">
+                    <label for="reg-pin">PIN</label>
+                    <input type="password" id="reg-pin" placeholder="****" maxlength="6">
+                </div>
+                <div class="input-group">
+                    <label for="reg-budget">Budget Bulanan (Rp)</label>
+                    <input type="number" id="reg-budget" placeholder="1500000">
+                </div>
+                <div class="input-group">
+                    <label>Persona Kamu (Bisa Pilih Banyak)</label>
+                    <div class="persona-checkbox-group" id="reg-persona-group">
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Anak Kos Lurus-Lurus Aja">
+                            <span>Anak Kos Lurus-Lurus Aja 😇</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Perokok">
+                            <span>Perokok 🚬</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Gamer">
+                            <span>Gamer 🎮</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Anak Nongkrong">
+                            <span>Anak Nongkrong ☕</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Skincare">
+                            <span>Skincare ✨</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Shopaholic (Belanja Online)">
+                            <span>Shopaholic 🛍️</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="reg-persona" value="Anak Konser/Hiburan">
+                            <span>Anak Konser/Hiburan 🎟️</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="regTargetTanggal">UANG INI HARUS TAHAN SAMPAI TANGGAL</label>
+                    <input type="date" id="regTargetTanggal" required>
+                </div>
+                <button id="btn-register" class="btn btn-green btn-full">DAFTAR & MULAI SENGSARA</button>
+            </div>
+
+            <div id="auth-message" class="message-box"></div>
+        </div>
+    </div>
+
+    
+    
+    <div id="dashboard-screen" class="screen">
+
+        <header class="main-header">
+            <div class="header-left">
+                <h1 class="header-logo">BERTAHAN<span class="logo-dot">.ID</span></h1>
+                <span class="header-sub">PENCATAT KEUANGAN ANAK KOS</span>
+            </div>
+            <div class="header-right">
+                <span id="nav-username" class="nav-user-badge">@username</span>
+                <button id="btn-logout" class="btn btn-small btn-red">KELUAR</button>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            <div class="saldo-strip">
+                <div class="saldo-strip-item">
+                    <span class="saldo-label">SISA SALDO</span>
+                    <span class="saldo-value" id="saldo-display">Rp 0</span>
+                </div>
+                <div class="saldo-strip-divider"></div>
+
+                <div class="saldo-strip-item target-item">
+                    <span class="saldo-label target-label">BERTAHAN SAMPAI 🎯</span>
+                    <span class="saldo-value target-date" id="target-display">-</span>
+                    <label class="btn-ganti-tanggal" title="Klik untuk ubah tanggal target">
+                        ubah tanggal
+                        <input type="date" id="dashTargetTanggal" class="input-target-date" onchange="handleUpdateTargetTanggal()">
+                    </label>
+                </div>
+                <div class="saldo-strip-divider"></div>
+
+                <div class="saldo-strip-item">
+                    <span class="saldo-label">BUDGET BULAN INI</span>
+                    <span class="saldo-value small" id="budget-display">Rp 0</span>
+                </div>
+                <div class="saldo-strip-divider"></div>
+                <div class="saldo-strip-item">
+                    <span class="saldo-label">TOTAL KELUAR</span>
+                    <span class="saldo-value small red" id="total-keluar">Rp 0</span>
+                </div>
+                <div class="saldo-strip-divider"></div>
+                <div class="saldo-strip-item">
+                    <span class="saldo-label">TOTAL MASUK</span>
+                    <span class="saldo-value small green" id="total-masuk">Rp 0</span>
+                </div>
+                <div class="saldo-bar-track">
+                    <div class="saldo-bar-fill" id="saldo-bar"></div>
+                </div>
+            </div>
+
+            <section class="banner-survival" id="banner-survival">
+                <div class="banner-icon" id="banner-icon">⏳</div>
+                <div class="banner-text" id="banner-text">
+                    Tekan untuk menghitung sisa hidupmu...
+                </div>
+            </section>
+
+            <section class="roast-section">
+                <div class="roast-avatar">
+                    <div class="avatar-face">😈</div>
+                    <span class="avatar-name">si BRUTAL</span>
+                </div>
+                <div class="roast-bubble">
+                    <div class="roast-bubble-text" id="roast-text">
+                        Halo, anak kos! Siap dikasih kenyataan hari ini?
+                    </div>
+                    <div class="roast-bubble-tail"></div>
+                </div>
+                <button id="btn-roast-refresh" class="btn btn-small btn-pink roast-refresh-btn">🔥 AUDIT DOSAKU</button>
+            </section>
+
+            <section class="card card-green section-form">
+                <div class="card-label" id="form-transaksi-label">+ CATAT TRANSAKSI BARU</div>
+                <div class="form-row">
+                    <div class="input-group">
+                        <label>Nominal (Rp)</label>
+                        <input type="number" id="input-nominal" placeholder="25000">
+                    </div>
+                    <div class="input-group">
+                        <label>Tipe</label>
+                        <select id="tipe" onchange="updateKategoriDinamis()">
+                            <option value="pengeluaran">Pengeluaran 💸</option>
+                            <option value="pemasukan">Pemasukan 💰</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Kategori</label>
+                        <select id="input-kategori"></select>
+                    </div>
+                </div>
+                <div class="input-group" style="margin-top: 10px;">
+                    <label for="input-catatan">Catatan</label>
+                    <input type="text" id="input-catatan" placeholder="Catatan singkat (opsional, misal: Nasi Padang)">
+                </div>
+                <div class="form-actions-row">
+                    <button id="btn-tambah-transaksi" class="btn btn-dark btn-full">CATAT PENGELUARANMU 💸</button>
+                    <button id="btn-batal-edit" class="btn btn-red btn-batal" style="display: none;">BATAL ✕</button>
+                </div>
+                <div id="transaksi-message" class="message-box"></div>
+            </section>
+
+            <section class="card card-white section-table">
+                <div class="table-header-row">
+                    <div class="card-label">📜 RIWAYAT TRANSAKSI</div>
+                    <div class="table-count" id="table-count">0 transaksi</div>
+                </div>
+
+                <div class="table-filters">
+                    <div class="filter-item">
+                        <label for="filter-bulan">BULAN:</label>
+                        <select id="filter-bulan" onchange="applyTableFilter()">
+                            <option value="all">Semua Bulan</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="filter-kategori">KATEGORI:</label>
+                        <select id="filter-kategori" onchange="applyTableFilter()">
+                            <option value="all">Semua Kategori</option>
+                        </select>
+                    </div>
+                    <button id="btn-export-csv" class="btn btn-small btn-blue btn-export-csv" title="Download riwayat transaksi sebagai file CSV">📥 EXPORT CSV</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table id="tabel-transaksi">
+                        <thead>
+                            <tr>
+                                <th class="th-no">NO</th>
+                                <th>TANGGAL</th>
+                                <th>KATEGORI</th>
+                                <th>TIPE</th>
+                                <th class="th-nominal">NOMINAL</th>
+                                <th class="th-action">AKSI</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-transaksi">
+                            <tr>
+                                <td colspan="6" class="empty-state">Belum ada transaksi. Hidup tanpa jejak finansial. 👻</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="table-message" class="message-box"></div>
+            </section>
+
+            <section class="card card-purple section-persona">
+                <div class="card-label" id="persona-toggle-label">
+                    🎭 PENGATURAN PERSONA <span id="persona-arrow">▼</span>
+                </div>
+                <div id="persona-content" class="persona-content hidden">
+                    <p class="persona-hint">Pilih satu atau lebih persona yang menggambarkan kebiasaan pengeluaranmu:</p>
+                    <div class="persona-checkbox-group" id="dash-persona-group">
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Anak Kos Lurus-Lurus Aja">
+                            <span>Anak Kos Lurus-Lurus Aja 😇</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Perokok">
+                            <span>Perokok 🚬</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Gamer">
+                            <span>Gamer 🎮</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Anak Nongkrong">
+                            <span>Anak Nongkrong ☕</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Skincare">
+                            <span>Skincare ✨</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Shopaholic (Belanja Online)">
+                            <span>Shopaholic 🛍️</span>
+                        </label>
+                        <label class="persona-checkbox-label">
+                            <input type="checkbox" name="dash-persona" value="Anak Konser/Hiburan">
+                            <span>Anak Konser/Hiburan 🎟️</span>
+                        </label>
+                    </div>
+                    <button id="btn-save-persona" class="btn btn-dark btn-small" style="margin-top: 14px;">SIMPAN PERSONA 💾</button>
+                    <div id="persona-message" class="message-box"></div>
+                </div>
+            </section>
+
+            <section class="card card-orange section-reset">
+                <div class="card-label" id="reset-toggle-label">
+                    ⚙️ RESET BUDGET BULANAN <span id="reset-arrow">▼</span>
+                </div>
+                <div id="reset-content" class="reset-content hidden">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <input type="number" id="reset-budget-input" placeholder="Budget baru (Rp)">
+                        </div>
+                        <button id="btn-reset-budget" class="btn btn-dark">RESET</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <footer class="footer">
+            <p>BERTAHAN.ID © 2026 — <em>"Karena budgeting itu self-care, bukan self-harm."</em></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

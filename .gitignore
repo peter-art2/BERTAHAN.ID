@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Build & Packaging (PyInstaller)
+build/
+dist/
+*.spec
+*.exe
+
+# Local Database & User Data
+*.db
+*.sqlite
+*.sqlite3
+struk_uploads/
+
+# Exported Files
+*.csv
+
+# IDE & OS
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
